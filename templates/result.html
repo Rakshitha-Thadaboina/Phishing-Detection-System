@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Phishing Detection Result</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #eaf2f8;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .container {
+            background: white;
+            max-width: 600px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px #aaa;
+        }
+
+        h1 {
+            color: #17365d;
+        }
+
+        .safe {
+            color: green;
+        }
+
+        .suspicious {
+            color: red;
+        }
+
+        .score {
+            font-size: 35px;
+            font-weight: bold;
+            color: #e67e22;
+        }
+
+        li {
+            text-align: left;
+            margin: 10px;
+        }
+
+        a {
+            display: inline-block;
+            background: #1769aa;
+            color: white;
+            padding: 12px 20px;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Phishing Detection Result</h1>
+
+    <h3>Website: {{ url }}</h3>
+
+    <h2 class="{{ 'safe' if status == 'Safe' else 'suspicious' }}">
+        Website Status: {{ status }}
+    </h2>
+
+    <h3>Risk Score</h3>
+
+    <div class="score">
+        {{ risk_score }}/100
+    </div>
+
+    <h3>Detection Reasons</h3>
+
+    <ul>
+        {% for reason in reasons %}
+            <li>{{ reason }}</li>
+        {% endfor %}
+    </ul>
+
+    <br>
+
+    <a href="/">Check Another Website</a>
+
+</div>
+
+</body>
+</html>

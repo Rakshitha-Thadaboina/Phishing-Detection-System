@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Phishing Website Detection System</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #2f2310, #073b82);
+            color: rgb(255, 255, 255);
+            min-height: 100vh;
+        }
+
+        .main {
+            max-width: 1100px;
+            margin: auto;
+            padding: 65px 25px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #ffd34e;
+            font-size: 42px;
+            margin-bottom: 18px;
+        }
+
+        .subtitle {
+            color: hsl(228, 100%, 94%);
+            font-size: 17px;
+            margin-bottom: 35px;
+        }
+
+        .search-box {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 45px;
+        }
+
+        input {
+            width: 65%;
+            padding: 18px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            outline: none;
+        }
+
+        button {
+            background: #00d6a0;
+            color: #11072d;
+            border: none;
+            padding: 17px 25px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #00f0b2;
+        }
+
+        .cards {
+            display: flex;
+            justify-content: center;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.10);
+            padding: 30px 20px;
+            border-radius: 15px;
+            width: 30%;
+            min-width: 220px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .card h2 {
+            color: #00e5d4;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            line-height: 1.6;
+            color: rgb(255, 255, 255);
+        }
+
+        footer {
+            margin-top: 75px;
+            color: #e2f0e4;
+            font-size: 17px;
+        }
+
+        @media(max-width: 650px) {
+            h1 {
+                font-size: 30px;
+            }
+
+            .search-box {
+                flex-direction: column;
+            }
+
+            input, button {
+                width: 100%;
+            }
+
+            .card {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="main">
+
+    <h1>Phishing Website Detection</h1>
+
+    <p class="subtitle">
+        Protect yourself from fake websites.
+        Enter a website URL to check whether it is suspicious.
+    </p>
+
+    <form action="/detect" method="POST" class="search-box">
+
+        <input
+            type="text"
+            name="url"
+            placeholder="Enter website URL (https://example.com)"
+            required
+        >
+
+        <button type="submit">
+             Detect Website
+        </button>
+
+    </form>
+
+    <div class="cards">
+
+        <div class="card">
+            <h2>Security</h2>
+            <p>
+                Identify suspicious website URLs
+                and protect your personal information.
+            </p>
+        </div>
+
+        <div class="card">
+            <h2>Fast Detection</h2>
+            <p>
+                Check website URLs through
+                our detection system.
+            </p>
+        </div>
+
+        <div class="card">
+            <h2> Protection</h2>
+            <p>
+                Be careful with unknown
+                website links and online threats.
+            </p>
+        </div>
+
+    </div>
+
+    
+
+</div>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Phishing Detection System</title>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Phishing Website Detection System</h1>
+    <p>Check whether a website is Safe or Suspicious</p>
+
+    <form action="/detect" method="POST">
+
+        <input type="text"
+               name="url"
+               placeholder="Enter website URL"
+               required>
+
+        <button type="submit">Detect</button>
+
+    </form>
+
+    {% if error %}
+        <h3>{{ error }}</h3>
+    {% endif %}
+
+    {% if result %}
+
+    <div class="result">
+
+        <h2>Website Analysis Result</h2>
+
+        <p><b>Website:</b> {{ url }}</p>
+
+        <h3>Status: {{ result.status }}</h3>
+
+        <h3>Risk Score: {{ result.score }}/100</h3>
+
+        <h3>Detection Reasons:</h3>
+
+        <ul>
+            {% for reason in result.reasons %}
+                <li>{{ reason }}</li>
+            {% endfor %}
+        </ul>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
